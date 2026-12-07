@@ -1,0 +1,16 @@
+import numpy as np
+import math
+
+def matrix_normalization(matrix: list, axis=None, norm_type: str = "l2") -> np.ndarray:
+    """
+    Returns a NumPy array with the same shape as matrix.
+    """
+    matrix = np.array(matrix, dtype=float)
+    if norm_type == "l1":
+        denominator = np.sum(np.abs(matrix), axis=axis, keepdims=True)
+    elif norm_type == "l2":
+        denominator = np.sqrt(np.sum(matrix ** 2, axis=axis, keepdims=True))
+    elif norm_type == "max":
+        denominator = np.max(np.abs(matrix), axis=axis, keepdims=True)
+    denominator = np.where(denominator == 0, 1, denominator)
+    return matrix / denominator
